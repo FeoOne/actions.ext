@@ -8,3 +8,6 @@ sdk/
 !sdk/.user
 /build
 !source/sdk
+ambuild/
+deps/
+objdir/

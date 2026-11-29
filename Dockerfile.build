@@ -1,0 +1,27 @@
+FROM rockylinux/rockylinux:9
+
+RUN dnf -y install dnf-plugins-core \
+    && dnf config-manager --set-enabled crb \
+    && dnf -y install \
+        clang \
+        gcc.x86_64 \
+        gcc-c++.x86_64 \
+        cmake \
+        make \
+        git \
+        binutils \
+        file \
+        glibc-devel.x86_64 \
+        glibc-devel.i686 \
+        libgcc.i686 \
+        libstdc++-devel.x86_64 \
+        libstdc++-devel.i686 \
+        libstdc++-static.x86_64 \
+        libstdc++-static.i686 \
+        python3.12 \
+        python3.12-pip \
+    && dnf clean all
+
+WORKDIR /work
+
+CMD ["/bin/bash"]
